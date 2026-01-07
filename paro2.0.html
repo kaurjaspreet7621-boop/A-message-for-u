@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Hey Princu 💕</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      overflow-x: hidden;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Falling hearts */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.3rem;
+      animation: fall linear infinite;
+      color: rgba(255, 105, 180, 0.75);
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-15vh) translateX(-10vw) rotate(0deg); }
+      100% { transform: translateY(115vh) translateX(10vw) rotate(720deg); }
+    }
+
+    /* Envelope wrapper */
+    .envelope-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 90vw;
+      max-width: 340px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      transition: transform 1.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background: #ff9aa2;
+      clip-path: polygon(0% 0%, 50% 60%, 100% 0%);
+      transition: transform 1.3s ease;
+      transform-origin: top;
+      z-index: 3;
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#ffccd5, #ffb6c1);
+      border-radius: 12px 12px 0 0;
+      z-index: 1;
+    }
+
+    .message-container {
+      position: absolute;
+      inset: 12px;
+      background: #fff0f5;
+      border-radius: 10px;
+      padding: 18px;
+      overflow-y: auto;
+      opacity: 0;
+      transform: scale(0.7) translateY(30px);
+      transition: all 1.4s ease 0.3s;
+      color: #c71585;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(255,105,180,0.3);
+      z-index: 2;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Scrollbar styling for mobile feel */
+    .message-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .message-container::-webkit-scrollbar-thumb {
+      background: #ff69b4;
+      border-radius: 10px;
+    }
+
+    .envelope.opened {
+      transform: translateY(-20px);
+    }
+
+    .envelope.opened .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope.opened .message-container {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    h2 {
+      color: #ff1493;
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    .highlight {
+      color: #ff1493;
+      font-weight: bold;
+      font-size: 1.25rem;
+    }
+
+    .small-heart {
+      display: inline-block;
+      animation: beat 1.5s infinite;
+      font-size: 1.4rem;
+    }
+
+    @keyframes beat {
+      0%,100% { transform: scale(1); }
+      50%     { transform: scale(1.3); }
+    }
+
+    @media (max-width: 500px) {
+      .message-container {
+        font-size: 1rem;
+        padding: 16px;
+      }
+      h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="hearts"></div>
+
+  <div class="envelope-wrapper" onclick="document.querySelector('.envelope').classList.toggle('opened')">
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="envelope-body"></div>
+      <div class="message-container">
+        <h2>Hey Princu <span class="small-heart">💕</span></h2>
+        <p>Why are you naraaz naraaz with me 👉👈...</p>
+        <p>Naraaz hokar bhi shayad cute hi lagte ho aap, but smile karte hue zyada cute lagte ho yaar, so no naraazgi please....</p>
+        <p>Chalo ab maan bhi jao, abhi toh humein Dubai trip pe bhi jaana hai 😅</p>
+        <p>Aur haan, Rajasthan trip kaisi thi aapki? 😁</p>
+        <p>Yaar, mujhe manaana nahi aata, tum hi first ho jisko mana raha hoon, so maan jao na!</p>
+        <p>Tum naraaz ho toh mera poora din hi off lagta hai...</p>
+        <p class="highlight">Sorry paro 💐🙂</p>
+        <p>Aur haan,<br>Meri aam si zindagi mein<br>Bahut khaas ho tum 💕🌸</p>
+        <p>From J to P ❤️‍🔥✨</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Falling hearts animation
+    const hearts = document.getElementById('hearts');
+    function spawnHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = ['💗','💖','💕','❤️','🌸'][Math.floor(Math.random()*5)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (Math.random() * 6 + 9) + 's';
+      h.style.fontSize = (Math.random() * 1.4 + 0.9) + 'rem';
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 16000);
+    }
+
+    setInterval(spawnHeart, 380);
+    for(let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 400);
+  </script>
+</body>
+</html>
